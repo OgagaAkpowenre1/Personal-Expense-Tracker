@@ -3,7 +3,7 @@ import type { Transaction } from './types';
 let tokenClient: any;
 let accessToken: string | null = null;
 
-export function initGoogleAuth(onTokenReceived: (token: string) => void) {
+export function initGoogleAuth(onTokenReceived: (token: string | null) => void) {
   // @ts-ignore (google is mounted on window by the script)
   tokenClient = google.accounts.oauth2.initTokenClient({
     client_id: '778969582291-4sbas5ka3e2uh8i6b784mustdvg9dqv2.apps.googleusercontent.com',

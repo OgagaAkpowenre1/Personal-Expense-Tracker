@@ -22,20 +22,28 @@ export function SyncModal({ onClose }: SyncModalProps) {
     ? new Date(rawLastSync).toLocaleString()
     : 'Never';
 
-  useEffect(() => {
-    initGoogleAuth(async (token) => {
-      try {
-        setStatus('syncing');
-        const stats = await performFullSync(token);
-        setSyncStats(stats);
-        setStatus('success');
-      } catch (err: any) {
-        console.error(err);
-        setErrorMessage(err.message || 'Sync failed');
-        setStatus('error');
-      }
-    });
-  }, []);
+useEffect(() => {
+  initGoogleAuth(async (token) => {
+    // 1. Guard against null token
+    if (!token) {
+      setErrorMessage('Failed to retrieve access token from Google.');
+      setStatus('error');
+      return;
+    }
+
+    try {
+      setStatus('syncing');
+      const stats = await performFullSync(token); // Now guaranteed to be 'string'
+      setSyncStats(stats);
+      setStatus('success');
+    } catch (err: any) {
+      console.error(err);
+      setErrorMessage(err.message || 'Sync failed');
+      setStatus('error');
+    }
+  });
+}, []);
+
 
   return (
     <div

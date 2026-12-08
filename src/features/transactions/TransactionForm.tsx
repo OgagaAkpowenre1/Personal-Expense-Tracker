@@ -161,6 +161,15 @@ function TransactionForm({
             required
           />
 
+           {/* Note Input */}
+          <Input
+            label="Note (Optional)"
+            type="text"
+            placeholder="e.g. Split with Alex, Monthly subscription"
+            value={note}
+            onInput={(e) => setNote((e.target as HTMLInputElement).value)}
+          />
+
           <Button
             type="submit"
             title={isEditing ? 'Save Changes' : 'Add Transaction'}

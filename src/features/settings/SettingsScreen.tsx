@@ -63,7 +63,7 @@ export default function SettingsScreen() {
   return (
     <div class="flex flex-col gap-6">
       {/* 1. Theme Configuration */}
-      <Card class="flex flex-col gap-5">
+      <Card class="p-5 sm:p-6 flex flex-col gap-5">
         <div>
           <h2 class="text-base font-bold text-ink">Appearance</h2>
           <p class="text-xs text-ink-muted">Customize display modes and semantic accents.</p>
@@ -133,7 +133,7 @@ export default function SettingsScreen() {
       </Card>
 
       {/* 2. Backup & Migration */}
-      <Card class="flex flex-col gap-4">
+      <Card class="p-5 sm:p-6 flex flex-col gap-4">
         <div>
           <h2 class="text-base font-bold text-ink">Data Management</h2>
           <p class="text-xs text-ink-muted">Export local backups or restore data from a previous file.</p>
@@ -175,7 +175,7 @@ export default function SettingsScreen() {
       </Card>
 
       {/* 3. Recycle Bin Link */}
-      <Card class="flex items-center justify-between p-4">
+      <Card class="flex items-center justify-between p-4 sm:p-5">
         <div class="flex items-center gap-3">
           <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-hover text-ink-muted">
             <TrashIcon class="w-5 h-5" />

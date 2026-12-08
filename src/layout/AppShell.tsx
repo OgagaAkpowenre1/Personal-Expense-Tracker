@@ -6,13 +6,11 @@ import SettingsScreen from '../features/settings/SettingsScreen';
 import Home from '../features/home/Home';
 import { SyncModal } from '../features/sync/SyncModal';
 import { ExportImportModal } from '../features/backup/ExportImportModal';
+import CalendarScreen from '../features/calendar/CalendarScreen';
+import DayTransactionsScreen from '../features/calendar/DayTransactionsScreen';
 
 const HomeScreen = () => <div>Home: Profit/Loss Card + Recent Transactions</div>;
 const ChartsScreen = () => <div>Charts (Coming soon)</div>;
-const CalendarScreen = () => <div>Month Calendar</div>;
-const DayTransactionsScreen = ({ date }: { date?: string }) => (
-  <div>Transactions for {date}</div>
-);
 
 function AppShell() {
   const [activeModal, setActiveModal] = useState<ModalType>(null);

@@ -41,15 +41,15 @@ function Navbar({ onOpenModal }: NavbarProps) {
   const { url, route } = useLocation();
 
   return (
-    <nav class="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 backdrop-blur-md md:sticky md:top-0 md:border-t-0 md:border-b">
-      <div class="mx-auto flex max-w-5xl items-center justify-between px-2 py-1.5 sm:px-4 md:px-6 md:py-3">
+    <nav class="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 backdrop-blur-md pb-[env(safe-area-inset-bottom,0px)] md:sticky md:top-0 md:border-t-0 md:border-b md:pb-0">
+      <div class="mx-auto flex max-w-5xl items-center justify-between px-1.5 py-1 sm:px-4 md:px-6 md:py-3">
         {/* Brand header on desktop */}
         <span class="hidden text-xl font-bold tracking-tight text-accent md:block">
           Expense Tracker
         </span>
 
-        {/* Navigation items */}
-        <div class="flex w-full items-center justify-between md:w-auto md:justify-end md:gap-1.5">
+        {/* 7-column grid on mobile, standard flex row on desktop */}
+        <div class="grid w-full grid-cols-7 items-center justify-items-center gap-1 md:flex md:w-auto md:gap-1.5">
           {navItems.map((item) => {
             const isActive = item.kind === 'route' && url === item.path;
             const Icon = item.icon;
@@ -58,9 +58,9 @@ function Navbar({ onOpenModal }: NavbarProps) {
               <Button
                 key={item.title}
                 aria-label={item.title}
-                class={`flex items-center justify-center gap-2 rounded-xl border-transparent p-2 transition-all sm:px-3 sm:py-1.5 ${
+                class={`flex w-full items-center justify-center rounded-xl border-transparent p-2 transition-all md:w-auto md:gap-2 md:px-3 md:py-1.5 ${
                   isActive
-                    ? 'bg-accent text-accent-ink shadow-sm shadow-accent/25 font-semibold'
+                    ? 'bg-accent text-accent-ink font-semibold shadow-sm shadow-accent/25'
                     : 'bg-transparent text-ink-muted hover:bg-surface-hover hover:text-ink'
                 }`}
                 onClick={() => {

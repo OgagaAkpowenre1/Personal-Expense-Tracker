@@ -25,12 +25,12 @@ function persist(updated: Transaction[]) {
 // 3. Computed lists (auto-update whenever transactions change)
 export const activeTransactions = computed(() =>
   transactions.value
-    .filter((t) => t.deletedAt === null)
+    .filter((t) => t.deletedAt === null && !t.isPurged)
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 );
 
 export const deletedTransactions = computed(() =>
-  transactions.value.filter((t) => t.deletedAt !== null)
+  transactions.value.filter((t) => t.deletedAt !== null && !t.isPurged)
 );
 
 // 4. Data mutation functions
@@ -47,7 +47,6 @@ export function addTransaction(data: Omit<Transaction, 'id' | 'createdAt' | 'upd
 }
 
 export function softDeleteTransaction(id: string) {
-  console.log("reached")
   const updated = transactions.value.map((t) =>
     t.id === id ? { ...t, deletedAt: Date.now(), updatedAt: Date.now() } : t
   );
@@ -62,7 +61,18 @@ export function restoreTransaction(id: string) {
 }
 
 export function permanentDeleteTransaction(id: string) {
-  const updated = transactions.value.filter((t) => t.id !== id);
+  const now = Date.now();
+  const updated = transactions.value.map((t) =>
+    t.id === id ? { ...t, isPurged: true, updatedAt: now } : t
+  );
+  persist(updated);
+}
+
+export function emptyBin() {
+  const now = Date.now();
+  const updated = transactions.value.map((t) =>
+    t.deletedAt !== null ? { ...t, isPurged: true, updatedAt: now } : t
+  );
   persist(updated);
 }
 

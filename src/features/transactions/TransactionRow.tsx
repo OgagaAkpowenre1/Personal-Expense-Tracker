@@ -10,20 +10,25 @@ import type { Transaction } from "../../store/types";
 
 interface TransactionRowProps {
   transaction: Transaction;
-  variant?: boolean; // Optional with default
+  variant?: boolean;
   onSelect?: (transaction: Transaction) => void;
 }
 
 function TransactionRow({ transaction, variant = false, onSelect }: TransactionRowProps) {
   return (
-    <div class="w-full cursor-pointer px-4 py-2.5 text-left hover:bg-surface-hover transition-colors flex gap-2 justify-between items-center"
+    <div
+      class="w-full cursor-pointer px-4 py-3 text-left hover:bg-surface-hover transition-colors flex gap-3 justify-between items-center"
       onClick={() => onSelect?.(transaction)}
     >
       {/* Left side: Category badge & Name / Date */}
       <div class="flex items-center gap-3 min-w-0">
-        <Badge class="text-xs" text={transaction.type} />
+        {/* shrink-0 and whitespace-nowrap prevent flex compression */}
+        <Badge
+          class="shrink-0 text-xs whitespace-nowrap"
+          text={transaction.type}
+        />
         <div class="flex flex-col min-w-0">
-          <span class="font-medium text-ink truncate">{transaction.name}</span>
+          <span class="font-medium text-ink truncate text-sm">{transaction.name}</span>
           <span class="text-ink-muted text-xs">{transaction.date}</span>
         </div>
       </div>
@@ -31,7 +36,7 @@ function TransactionRow({ transaction, variant = false, onSelect }: TransactionR
       {/* Right side: Amount & Context Actions */}
       <div class="flex items-center gap-2 shrink-0">
         <span
-          class={`rounded-lg bg-accent/10 px-2 py-0.5 text-xs font-semibold text-accent font-semibold tabular-nums text-sm sm:text-base mr-1 ${
+          class={`font-semibold tabular-nums text-sm sm:text-base ${
             transaction.type === 'income' ? 'text-income' : 'text-expense'
           }`}
         >
@@ -39,18 +44,17 @@ function TransactionRow({ transaction, variant = false, onSelect }: TransactionR
         </span>
 
         {variant ? (
-          /* Bin Mode: Restore or Permanently Delete */
           <>
             <Button
               title="Restore"
               aria-label="Restore transaction"
-              class="border-transparent px-2.5 py-1 text-xs text-accent hover:bg-surface-hover rounded-lg"
+              class="border-transparent p-1.5 text-accent hover:bg-surface-hover rounded-lg"
               onClick={(e) => {
                 e.stopPropagation();
                 restoreTransaction(transaction.id);
               }}
             >
-            	<UndoIcon class="w-4 h-4" />
+              <UndoIcon class="w-4 h-4" />
             </Button>
 
             <Button
@@ -65,7 +69,6 @@ function TransactionRow({ transaction, variant = false, onSelect }: TransactionR
             </Button>
           </>
         ) : (
-          /* Normal Mode: Soft Delete */
           <Button
             aria-label="Delete transaction"
             class="border-transparent p-1.5 text-ink-muted hover:text-expense hover:bg-surface-hover rounded-lg"

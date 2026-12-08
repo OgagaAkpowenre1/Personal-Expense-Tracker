@@ -1,0 +1,52 @@
+The 4 Rules for Responsive Tailwind
+Design for mobile first, then scale up: Write your base styles for a phone screen, then add sm: (640px+), md: (768px+), and lg: (1024px+) only where the layout needs to change.
+
+Use fluid widths, not fixed widths: Avoid fixed widths like w-96 (384px), which will overflow smaller phones. Use w-full max-w-md instead—it fills 100% of a phone screen and caps out cleanly on desktop.
+
+Let the parent control the layout: Components like Card shouldn't hardcode their own width. Let them fill their container (w-full), and use a responsive Grid or Flexbox on the parent page (grid-cols-1 md:grid-cols-2 lg:grid-cols-3).
+
+Scale padding and text gently: Give elements tighter padding on mobile so content has room to breathe, and expand it on larger screens (p-4 md:p-6, text-sm md:text-base).
+
+-------------------------------------------------------------------------------------------------------------------------
+
+Fluid + Ceiling	(w-full max-w-md): Your default. Fills mobile screens cleanly, stops growing on desktop. Used on: Modals, forms, page containers, login cards
+
+Floor only (min-w-8): Small elements that shouldn't collapse too tiny, but need to stretch if text is longer. Used on: Your Badge, buttons, table columns
+
+Fixed (w-10 or lg:w-64): Elements that should stay an exact size regardless of content. Used on: Icons (w-5), avatars (w-10), a desktop sidebar (lg:w-64)
+
+-------------------------------------------------------------------------------------------------------------------------
+
+Height: The Golden Rule: Avoid fixed h-* on anything containing text.
+
+Text wraps onto more lines on narrower screens. If a Card has a fixed h-32 and a long expense title wraps to two lines on mobile, the text will either spill out of the box or get cut off.
+
+Default: Don't set a height at all—let the text and padding (p-4) decide the height.
+
+Use min-h-*: When you want a consistent baseline size that can still grow if needed—like min-h-screen on your main page wrapper, or min-h-8 on your Badge.
+
+Use fixed h-*: Only for non-text elements (icons, avatars, dividers, or a fixed-height navbar like h-16).
+
+-------------------------------------------------------------------------------------------------------------------------
+
+Page wrapper: w-full max-w-5xl mx-auto min-h-screen (never too wide on desktop, always fills the viewport height).
+
+Expense Card: w-full and no height (the parent grid controls width; the content controls height).
+
+Add Expense Modal: w-full max-w-lg (fills a phone screen, caps at 512px on desktop).
+
+Category Badge: min-w-8 min-h-8 (circle for "5", stretches into a pill for "Groceries").
+
+Category Icon: w-5 h-5 (always 20×20px, never needs to scale).
+
+-------------------------------------------------------------------------------------------------------------------------
+
+fixed plus inset-0 will cover the entire screen, good for overlays or full screen pop-ups or darkening the screen (use when you want to float on top of the app and cover the viewport). Note if content gets taller than screen, it will be cut off unless overflow-y-auto for scroll
+inset-0 = right:0; left:0;top:0;bottom:0;
+it pins the four edges of the fixed element to the 4 edges of the viewport
+min-h-screen is for normal full screen pages making them at least as tall as the screen but allowing for scrolling or growth
+
+w-full will try to fill 100% of available space
+adding max-w-[x]px tells it to stop growing once it reaches Xpx
+adding mx-auto centers the element (horizontally)(my-auto doesn't center vertically)
+to center it in the parent, make it flex with justify and align center (for both vertical and horizontal centering)

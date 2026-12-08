@@ -1,0 +1,72 @@
+To wrap up a clean, production-ready v1.0 that has zero dead ends and handles your day-to-day finances without hitches, here are the remaining gaps to close:
+
+---
+
+### 1. Functional Non-Negotiables (Closing "Dead Ends")
+
+Right now, several routes and buttons in your UI lead to empty placeholder screens or static modals. For v1.0, you either want them working or temporarily tucked away.
+
+* **Edit Transaction Flow:**
+  * You don't need a new component for this—your existing `TransactionForm` can do double duty.
+  * Pass an optional `transaction?: Transaction` prop to `TransactionForm`. 
+  * If `transaction` is provided, initialize state with its values, set the title to "Edit Transaction", and call an `updateTransaction(id, draft)` store action on submit (which updates `updatedAt: Date.now()`).
+  * Clicking any `TransactionRow` opens this modal in edit mode.
+* **The Settings Screen (`/settings`):**
+  * Give users a real UI to change the theme! Add a **Theme Mode** toggle (Light vs. Dark) and **Palette** chips (`default`, `forest`, `sunset`) that call `applyTheme()`.
+  * Add a link or button here to navigate to your Recycle Bin (`/bin`), since the bin is not on the primary bottom navbar.
+* **Working JSON Import/Export (The Export Modal):**
+  * You have Drive sync, but browser-level file backup completes data sovereignty:
+    * **Export:** One-click download of `expenses-backup.json` using `URL.createObjectURL(new Blob(...))`.
+    * **Import:** A file input that reads a `.json` file, runs it through your existing `mergeTransactions()` reconciler, and repopulates the store.
+* **Resolve the Empty Screens (`/calendar` & `/charts`):**
+  * **Calendar:** At minimum for v1.0, a standard 7x5 month grid. Days with transactions show small colored dots (income green, expense red). Tapping a day routes to `/calendar/:date` to show only that day's `TransactionList`.
+  * **Charts:** Decide whether charts belong in v1.0. If you want it in v1.0, a simple category breakdown (e.g. a progress bar or spending percentage per category) is usually enough. If you want to ship sooner, **hide the Charts button from the Navbar** until v1.1 so users never encounter a "Coming Soon" screen.
+
+---
+
+### 2. The Main Profit/Loss Card (Home Screen)
+
+Your Home screen needs its visual anchor above the list:
+
+* **Metrics to Calculate (via Preact `computed`):**
+  * **Total Income:** Sum of active transactions with `type === 'income'`.
+  * **Total Expenses:** Sum of active transactions with `type === 'expense'`.
+  * **Net Balance (Profit / Loss):** Income minus Expenses.
+* **Visuals:**
+  * Display the net balance prominently (e.g., text colored `text-income` if positive, `text-expense` if negative).
+  * A two-column split underneath for "Total In" (`+$$$`) and "Total Out" (`-$$$`).
+  * An optional inline ratio bar (a horizontal bar where the green income portion and red expense portion represent their relative share of total cash flow).
+
+---
+
+### 3. Data Integrity & Usability Details
+
+Small edge cases that turn a fragile prototype into a reliable everyday app:
+
+* **Form Validation:**
+  * Prevent negative numbers in the amount field (e.g., `min="0.01"`).
+  * Trim transaction titles so empty spaces cannot be saved as valid names.
+  * Ensure the amount parses cleanly with `Number(amount)` or `parseFloat(amount)` without producing `NaN`.
+* **Standardized Currency Formatting:**
+  * Replace ad-hoc string concatenation (`'$' + amount`) with a shared helper using the browser's native `Intl.NumberFormat`:
+    ```ts
+    export const formatCurrency = (amount: number) =>
+      new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD',
+      }).format(amount);
+    ```
+* **Empty States:**
+  * When `activeTransactions.value` has 0 items on Home, display a friendly placeholder card (e.g., *"No expenses logged yet. Tap + to record your first transaction."*) instead of an empty grey box.
+* **Date Grouping (Optional for v1.0, but huge for UX):**
+  * Instead of rendering 30 transactions as a single flat list, grouping them by relative headers (*"Today"*, *"Yesterday"*, *"October 24"*) makes scanning transactions on mobile drastically easier.
+
+---
+
+### Recommended Attack Order
+
+1. **Add `updateTransaction` to store** and wire edit mode into `TransactionForm`.
+2. **Build the Profit/Loss Card** on `Home.tsx` using two quick `computed` signals (`totalIncome`, `totalExpense`).
+3. **Build the Settings Screen** so theme switching is testable directly in the interface.
+4. **Wire Export / Import JSON** inside your existing export modal.
+5. **Decide on Calendar vs. Charts**: build a simple date-filter calendar or prune the navbar tabs down to what is fully functional.

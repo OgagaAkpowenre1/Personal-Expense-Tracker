@@ -1,0 +1,100 @@
+/* --- Base Fallbacks --- */
+:root {
+  --bg: #0b0f19;
+  --surface: #131a29;
+  --surface-hover: #1c2538;
+  --border: #253047;
+  --ink: #f1f5f9;
+  --ink-muted: #94a3b8;
+  --accent: #3b82f6;
+  --accent-ink: #ffffff;
+  --income: #10b981;
+  --expense: #ef4444;
+}
+
+/* ==========================================================================
+   1. DEFAULT PALETTE (Modern Slate & Tech Blue)
+   ========================================================================== */
+[data-palette="default"][data-mode="dark"] {
+  --bg: #0b0f19;
+  --surface: #131a29;
+  --surface-hover: #1c2538;
+  --border: #253047;
+  --ink: #f1f5f9;
+  --ink-muted: #94a3b8;
+  --accent: #3b82f6;
+  --accent-ink: #ffffff;
+  --income: #10b981;
+  --expense: #ef4444;
+}
+
+[data-palette="default"][data-mode="light"] {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-hover: #f1f5f9;
+  --border: #e2e8f0;
+  --ink: #0f172a;
+  --ink-muted: #64748b;
+  --accent: #2563eb;
+  --accent-ink: #ffffff;
+  --income: #059669;
+  --expense: #dc2626;
+}
+
+/* ==========================================================================
+   2. FOREST PALETTE (Deep Moss Canvas & Sage Accents)
+   ========================================================================== */
+[data-palette="forest"][data-mode="dark"] {
+  --bg: #0c1510;               /* Deep mossy forest */
+  --surface: #14221a;          /* Tinted dark spruce */
+  --surface-hover: #1c2f25;
+  --border: #2a4234;           /* Pine border */
+  --ink: #f1f7f3;
+  --ink-muted: #8ca395;
+  --accent: #52b788;           /* Sage green */
+  --accent-ink: #081c15;
+  --income: #40916c;
+  --expense: #d90429;
+}
+
+[data-palette="forest"][data-mode="light"] {
+  --bg: #f3f7f4;
+  --surface: #ffffff;
+  --surface-hover: #e7efe9;
+  --border: #cfe0d3;
+  --ink: #142419;
+  --ink-muted: #536e5b;
+  --accent: #2d6a4f;
+  --accent-ink: #ffffff;
+  --income: #2d6a4f;
+  --expense: #bc4749;
+}
+
+/* ==========================================================================
+   3. SUNSET PALETTE (Espresso Blackberry Canvas & Warm Ochre)
+   ========================================================================== */
+[data-palette="sunset"][data-mode="dark"] {
+  --bg: #141013;               /* Espresso / deep twilight */
+  --surface: #1f181d;          /* Warm cocoa surface */
+  --surface-hover: #2d232a;
+  --border: #44323f;           /* Dusty plum border */
+  --ink: #fcf6f9;
+  --ink-muted: #b09ba9;
+  --accent: #f77f00;           /* Amber terracotta */
+  --accent-ink: #1f0b00;
+  --income: #06d6a0;
+  --expense: #e63946;
+}
+
+[data-palette="sunset"][data-mode="light"] {
+  --bg: #fdf7f4;
+  --surface: #ffffff;
+  --surface-hover: #faece6;
+  --border: #ebd3c8;
+  --ink: #2b171c;
+  --ink-muted: #7d5c64;
+  --accent: #e76f51;
+  --accent-ink: #ffffff;
+  --income: #2a9d8f;
+  --expense: #e63946;
+}
